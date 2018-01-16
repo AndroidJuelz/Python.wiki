@@ -1,4 +1,4 @@
-`import locale
+```import locale
 import datetime
 
 locale.setlocale(locale.LC_ALL, "de-de")
@@ -82,4 +82,4 @@ test = Automat(350)
 test.welcomeGreeting()
 test.HowMuchMoneyIsLeft()
 
-`
+```

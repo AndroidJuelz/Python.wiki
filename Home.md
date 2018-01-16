@@ -21,13 +21,13 @@ class Automat:
 
         self._money = {1: None, 2: None, 5: None, 10: None, 20: None, 50: None, 100: None, 200: None}
         self._money[1] = 1 * 40  # 40x 1 Cents in the Automat
-        self._money_money[2] = 2 * 30
-        self._money_money[5] = 5 * 28
-        self._money_money[10] = 10 * 25
-        self._money_money[20] = 20 * 24
-        self._money_money[50] = 50 * 21
-        self._money_money[100] = 100 * 18
-        self._money_money[200] = 200 * 16
+        self._money[2] = 2 * 30
+        self._money[5] = 5 * 28
+        self._money[10] = 10 * 25
+        self._money[20] = 20 * 24
+        self._money[50] = 50 * 21
+        self._money[100] = 100 * 18
+        self._money[200] = 200 * 16
 
     def welcomeGreeting(self):
         print("Welcome")
@@ -78,8 +78,11 @@ except:
 
 
 
+
 test = Automat(350)
-test.welcomeGreeting()
 test.HowMuchMoneyIsLeft()
+
+
+
 
 ```

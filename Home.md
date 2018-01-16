@@ -1,81 +1,84 @@
-```import locale
+import locale
 import datetime
-
-
 
 locale.setlocale(locale.LC_ALL, "de-de")
 now = datetime.datetime.now()
-
 
 __author__ = "Julian Scholler"
 __version__ = "1.0"
 
 
 class Automat:
+    ticketPrice = None  # Int in Cents!!!
+    paidSoFar = None  # Int
+    wholeSum = None  # Int
 
-      ticketPrice = None #Int in Cents!!!
-      paidSoFar   = None #Int
-      wholeSum    = None #Int
+    # Constructor
+    def __init__(self, ticketPrice):
+        self.ticketPrice = ticketPrice
+        self.paidSoFar = 0
+        self.wholeSum = 0
 
-      #Constructor
-      def __init__(self, ticketPrice):
-          self.ticketPrice = ticketPrice
-          self.paidSoFar   = 0
-          self.wholeSum    = 0
+        self._money = {1: None, 2: None, 5: None, 10: None, 20: None, 50: None, 100: None, 200: None}
+        self._money[1] = 1 * 40  # 40x 1 Cents in the Automat
+        self._money_money[2] = 2 * 30
+        self._money_money[5] = 5 * 28
+        self._money_money[10] = 10 * 25
+        self._money_money[20] = 20 * 24
+        self._money_money[50] = 50 * 21
+        self._money_money[100] = 100 * 18
+        self._money_money[200] = 200 * 16
 
+    def welcomeGreeting(self):
+        print("Welcome")
+        print(str(now))
 
-      def welcomeGreeting(self):
-          print("Welcome")
-          print(str(now))
+    def setTicketPrice(self, ticketPrice):
+        self.ticketPrice = ticketPrice
 
+    def returnTicketPrice(self):
+        return self.ticketPrice
 
+    def returnPaidSoFar(self):
+        return self.paidSoFar
 
-      def _set_ticketPrice(self, ticketPrice):
-          self.ticketPrice = ticketPrice
+    def payMoney(self, payment):
+        if (self.payment > 0):
+            self.paidSoFar += payment
+        else:
+            print("Payment not recognized")
 
+    def printTicket(self):
 
-      def _return_ticketPrice(self, ticketPrice):
-          return ticketPrice
-
-
-      def _return_paidSoFar(self):
-          return self.paidSoFar
-
-
-      def _pay_Money(self, payment):
-          if(self.payment > 0):
-              self.paidSoFar += payment
-          else:
-              print("Payment not recognized")
-
-
-      def _print_Ticket(self):
-
-        if(self.paidSoFar >= self.ticketPrice):
+        if (self.paidSoFar >= self.ticketPrice):
             ticket = "German CatConvention"
 
             print("####################\n")
             print("{0:^50}".format(ticket), "\n")
-            print("Ticketprice: " %self.ticketPrice, "Cents\n")
+            print("Ticketprice: " % self.ticketPrice, "Cents\n")
             print("####################\n")
 
+    def cashBack(self):
 
-      def _check_For_Money_Left(self, ticketPrice):
-            self.ticketPrice = ticketPrice
-            #key-values the first one equals money in cent
-            money = {1 : 40, 2 : 30, 5 : 28, 10 : 25, 20 : 24, 50 : 21, 100 : 18, 200 : 16}
+        if (self.paidSoFar > self.ticketPrice):
+            cashback = self.paidSoFar - self.ticketPrice
+            return cashback
+
+    def HowMuchMoneyIsLeft(self):
+
+        self._money
+try:
+        var = int(input("Enter curreny you wanna check how much is left: "))
+        var2 = money[var] / var
+        print(money[var], "Cents")
+        print("das entspricht:", var, "Cent *", var2)
+except:
+        ValueError
+        print(ValueError)
 
 
 
-test = Automat(250)
+test = Automat(350)
 test.welcomeGreeting()
+test.HowMuchMoneyIsLeft()
 
-
-
-
-
-
-
-
-
-```

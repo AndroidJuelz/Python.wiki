@@ -39,7 +39,7 @@ class Automat:
         self._money[200] = 200  * 16
 
     def welcomeGreeting(self):
-        print("Welcome to the not fully functional automat made by", author)
+        print("\nWelcome to the not fully functional ticketmachine made by", author)
         print("Its currently running on version: ", __version__)
         print("Date",now)
         print("Ticketprice: ", self.ticketPrice, "Cents\n")
@@ -70,11 +70,6 @@ class Automat:
             print("Ticketprice: ", self.ticketPrice, "Cents")
             print("#######################\n")
 
-    def cashBack(self):
-
-        if (self.paidSoFar > self.ticketPrice):
-            cashback = self.paidSoFar - self.ticketPrice
-            return cashback
 
     def HowMuchMoneyIsLeft(self):
 
@@ -82,7 +77,7 @@ class Automat:
             inputCoinsLeft = int(input("Enter curreny you wanna check how much is left: "))
             cointAmountLeft = int(self._money[inputCoinsLeft] / inputCoinsLeft)
             print(self._money[inputCoinsLeft], "Cents")
-            print("There is :", inputCoinsLeft, "Cent *", cointAmountLeft, "times left in the automat")
+            print("There is :", inputCoinsLeft, "Cent *", cointAmountLeft, "times left in the ticketmachine")
         except:
             ValueError
             print(ValueError)

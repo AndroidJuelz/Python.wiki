@@ -13,12 +13,14 @@ class Automat:
     ticketPrice = None  # Int in Cents!!!
     paidSoFar = None  # Int
     wholeSum = None  # Int
+    payment = None
 
     # Constructor
     def __init__(self, ticketPrice):
         self.ticketPrice = ticketPrice
         self.paidSoFar = 0
         self.wholeSum = 0
+        self.payment = None
 
         self._money = {1: None, 2: None, 5: None, 10: None, 20: None, 50: None, 100: None, 200: None}
         self._money[1] = 1     * 40  # 40x 1 Cents in the Automat
@@ -44,9 +46,10 @@ class Automat:
     def returnPaidSoFar(self):
         return self.paidSoFar
 
-    def payMoney(self, payment):
-        if (payment > 0):
-            self.paidSoFar += payment
+    def payMoney(self):
+        self.payment = int(input("Put money in to start the process: "))
+        if (self.payment > 0):
+            self.paidSoFar += self.payment
         else:
             print("Payment not recognized")
 
@@ -80,7 +83,8 @@ class Automat:
     def returnMoney(self):
         if(self.paidSoFar > self.ticketPrice):
             moneyToReturn = self.paidSoFar - self.ticketPrice
-            print("You get: ", moneyToReturn, "Cents back")
+            print("You paid: ", self.paidSoFar, "Cents and the ticket costs: ", self.ticketPrice, "Cents")
+            print("So you get: ", moneyToReturn, "Cents back")
             return moneyToReturn
 
 
@@ -89,9 +93,10 @@ class Automat:
 
 test = Automat(350)
 test.welcomeGreeting()
-test.payMoney(500)
-test.HowMuchMoneyIsLeft()
+test.payMoney()
 test.returnMoney()
+test.HowMuchMoneyIsLeft()
+
 
 
 

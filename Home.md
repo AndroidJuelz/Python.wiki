@@ -20,18 +20,19 @@ class Automat:
         self.wholeSum = 0
 
         self._money = {1: None, 2: None, 5: None, 10: None, 20: None, 50: None, 100: None, 200: None}
-        self._money[1] = 1 * 40  # 40x 1 Cents in the Automat
-        self._money[2] = 2 * 30
-        self._money[5] = 5 * 28
-        self._money[10] = 10 * 25
-        self._money[20] = 20 * 24
-        self._money[50] = 50 * 21
+        self._money[1] = 1     * 40  # 40x 1 Cents in the Automat
+        self._money[2] = 2     * 30
+        self._money[5] = 5     * 28
+        self._money[10] = 10   * 25
+        self._money[20] = 20   * 24
+        self._money[50] = 50   * 21
         self._money[100] = 100 * 18
         self._money[200] = 200 * 16
 
     def welcomeGreeting(self):
         print("Welcome")
         print(str(now))
+        print("Ticketprice: ", self.ticketPrice, "Cents")
 
     def setTicketPrice(self, ticketPrice):
         self.ticketPrice = ticketPrice
@@ -43,7 +44,7 @@ class Automat:
         return self.paidSoFar
 
     def payMoney(self, payment):
-        if (self.payment > 0):
+        if (payment > 0):
             self.paidSoFar += payment
         else:
             print("Payment not recognized")
@@ -66,21 +67,31 @@ class Automat:
 
     def HowMuchMoneyIsLeft(self):
 
-        self._money
-try:
-        var = int(input("Enter curreny you wanna check how much is left: "))
-        var2 = money[var] / var
-        print(money[var], "Cents")
-        print("das entspricht:", var, "Cent *", var2)
-except:
-        ValueError
-        print(ValueError)
+        try:
+            inputCoinsLeft = int(input("Enter curreny you wanna check how much is left: "))
+            cointAmountLeft = int(self._money[inputCoinsLeft] / inputCoinsLeft)
+            print(self._money[inputCoinsLeft], "Cents")
+            print("There is :", inputCoinsLeft, "Cent *", cointAmountLeft, "times left in the automat")
+        except:
+            ValueError
+            print(ValueError)
+
+    def returnMoney(self):
+        if(self.paidSoFar > self.ticketPrice):
+            moneyToReturn = self.paidSoFar - self.ticketPrice
+            print("You get: ", moneyToReturn, "Cents back")
+            return moneyToReturn
+
 
 
 
 
 test = Automat(350)
+test.welcomeGreeting()
+test.payMoney(500)
 test.HowMuchMoneyIsLeft()
+test.returnMoney()
+
 
 
 
